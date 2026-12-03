@@ -11,10 +11,27 @@
   <meta property="og:description" content="A little about my work, my interests, and my journey into software development.">
   <meta property="og:image" content="logo.png">
   <title>Rhaelyxs | Portfolio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js"></script>
 </head>
 <body id="top">
+  <!-- Intro animation: hidden by default, shown only when script.js adds "intro-active" to <html> -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-square"></div>
+    <div class="intro-name"><span style="--i:0">R</span><span style="--i:1">H</span><span style="--i:2">A</span><span style="--i:3">E</span><span style="--i:4">L</span><span style="--i:5">Y</span><span style="--i:6">X</span><span style="--i:7">S</span></div>
+    <p class="intro-hint">Click to skip</p>
+  </div>
+
+  <!-- Background glows that drift and lean toward the mouse -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-a" id="blob-a"></span>
+    <span class="blob blob-b" id="blob-b"></span>
+    <span class="blob blob-c" id="blob-c"></span>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -28,7 +45,10 @@
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">Personal portfolio</p>
-          <h1>Hi, I'm Jaan.</h1>
+          <h1>Hi, I'm <span class="gradient-text">Jaan</span>.</h1>
+          <p class="rotator" aria-hidden="true">
+            I'm into <span class="rotating-text" id="rotating-text">solving problems</span><span class="caret"></span>
+          </p>
           <p class="lead">
             I'm a Senior Technical Support Specialist at Cleveron, currently studying software
             development and exploring how to turn curiosity and problem-solving into useful software.

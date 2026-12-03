@@ -8,9 +8,14 @@
   --text: #d5dae2;
   --muted: #9aa3b2;
   --heading: #f2f4f7;
-  --accent: #7fb4e0;
-  --on-accent: #0f1218;
+  --accent: #b88bff;
+  --on-accent: #12081f;
   --border: #2a303b;
+  --grad-a: #a04df5;
+  --grad-b: #6f8cff;
+  --glow: rgba(160, 77, 245, 0.22);
+  --bg-glow-a: rgba(99, 41, 102, 0.35);
+  --bg-glow-b: rgba(41, 50, 107, 0.45);
   --nav-bg: rgba(15, 18, 24, 0.92);
   --shadow: rgba(0, 0, 0, 0.5);
   --badge-bg: #3a2f10;
@@ -27,9 +32,14 @@
   --text: #2b3138;
   --muted: #667085;
   --heading: #1f2933;
-  --accent: #2471a3;
+  --accent: #7a2fd0;
   --on-accent: #ffffff;
   --border: #e2e5ea;
+  --grad-a: #8a35e0;
+  --grad-b: #3a4fc0;
+  --glow: rgba(138, 53, 224, 0.16);
+  --bg-glow-a: rgba(160, 77, 245, 0.10);
+  --bg-glow-b: rgba(41, 50, 107, 0.10);
   --nav-bg: rgba(246, 247, 249, 0.92);
   --shadow: rgba(0, 0, 0, 0.1);
   --badge-bg: #fff4d6;
@@ -117,6 +127,7 @@ h3 { font-size: 1.15rem; }
   color: var(--heading);
   font-weight: 600;
   font-size: 0.95rem;
+  transition: transform 0.2s ease-out, border-color 0.2s;
 }
 .button:hover, .button:focus-visible { text-decoration: none; border-color: var(--accent); }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -127,16 +138,31 @@ h3 { font-size: 1.15rem; }
   height: auto;
   margin: 0 auto;
   border-radius: var(--radius);
-  box-shadow: 0 6px 18px var(--shadow);
+  box-shadow: 0 6px 18px var(--shadow), 0 0 40px var(--glow);
 }
 
 /* Cards */
 .card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
+  transition: border-color 0.2s;
 }
+/* Spotlight: a soft glow that follows the mouse (position set by script.js) */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.card:hover { border-color: var(--accent); }
+.card:hover::before { opacity: 1; }
 .card p { margin: 0; }
 .grid { display: grid; gap: 1.25rem; }
 @media (min-width: 700px) {
@@ -185,6 +211,173 @@ h3 { font-size: 1.15rem; }
 
 /* Interests */
 .icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
+
+/* Gradient name in the hero */
+.gradient-text {
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Rotating hero line */
+.rotator {
+  min-height: 1.65em;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+.rotator .rotating-text { color: var(--accent); }
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Scroll reveal. Only hidden when JavaScript is running (html.js), so the
+   page still works without it. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s;
+  transition-delay: var(--delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect "reduce motion": no reveal, no blinking, no card glow animation */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .caret { animation: none; }
+  .button { transition: none; }
+  .card, .card::before { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Mouse-reactive background ---------- */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+/* script.js moves the blobs with "transform"; the slow drift below uses
+   the separate "translate" property, so the two effects combine. */
+.blob-a {
+  width: 60rem;
+  height: 60rem;
+  left: -20rem;
+  bottom: -24rem;
+  background: radial-gradient(circle, var(--bg-glow-a), transparent 65%);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.blob-b {
+  width: 55rem;
+  height: 55rem;
+  right: -18rem;
+  top: -22rem;
+  background: radial-gradient(circle, var(--bg-glow-b), transparent 65%);
+  animation: drift-b 28s ease-in-out infinite alternate;
+}
+/* Small glow that trails the cursor */
+.blob-c {
+  width: 28rem;
+  height: 28rem;
+  left: -14rem;
+  top: -14rem;
+  background: radial-gradient(circle, var(--glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.blob-c.is-active { opacity: 1; }
+@keyframes drift-a { to { translate: 5rem -4rem; } }
+@keyframes drift-b { to { translate: -4rem 5rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .blob-a, .blob-b { animation: none; }
+}
+
+/* ---------- Intro animation ---------- */
+.intro { display: none; }
+html.intro-active { overflow: hidden; }
+html.intro-active .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  background: var(--bg);
+  cursor: pointer;
+  /* the whole overlay fades away at the end */
+  animation: intro-out 0.45s ease 2.15s forwards;
+}
+.intro.is-skipping { animation: intro-out 0.25s ease forwards !important; }
+
+.intro-square {
+  width: 88px;
+  height: 88px;
+  /* same two colours as the favicon */
+  background: linear-gradient(to top right, #632966, #29326b);
+  opacity: 0;
+  animation:
+    square-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+    square-grow 0.8s cubic-bezier(0.7, 0, 0.3, 1) 1.5s forwards;
+}
+.intro-name {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
+  letter-spacing: 0.25em;
+  margin-right: -0.25em; /* keeps the text visually centred */
+  color: var(--heading);
+  animation: fade-out 0.25s ease 1.45s forwards;
+}
+.intro-name span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: letter-in 0.4s ease forwards;
+  animation-delay: calc(0.55s + var(--i) * 0.06s);
+}
+.intro-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  opacity: 0;
+  animation: fade-in 0.4s ease 0.9s forwards, fade-out 0.2s ease 1.45s forwards;
+}
+@keyframes square-in {
+  from { opacity: 0; transform: scale(0.3) rotate(-18deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes square-grow {
+  from { opacity: 1; transform: scale(1) rotate(0deg); }
+  to   { opacity: 1; transform: scale(70) rotate(0deg); }
+}
+@keyframes letter-in { to { opacity: 1; transform: none; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 
 /* Theme switch (bottom-left corner): moon = dark, sun = light */
 .theme-switch {
