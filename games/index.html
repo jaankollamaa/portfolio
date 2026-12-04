@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SQL detective games you can play in the browser, hosted on Rhaelyxs' portfolio.">
+  <meta name="theme-color" content="#0f1218">
+  <title>Games | Rhaelyxs</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js"></script>
+</head>
+<body id="top">
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-a" id="blob-a"></span>
+    <span class="blob blob-b" id="blob-b"></span>
+    <span class="blob blob-c" id="blob-c"></span>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">Rhaelyxs</a>
+      <a href="../">← Back to portfolio</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Games</p>
+        <h1>Solve crimes with <span class="gradient-text">SQL</span>.</h1>
+        <p class="lead">
+          Three detective and adventure games where your only tool is a SQL query. They all run
+          right here in the browser, so there is nothing to install.
+        </p>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="container">
+        <div class="grid three">
+          <article class="card">
+            <p class="card-label">CASE FILES</p>
+            <h3>SQL Noir</h3>
+            <p>
+              Step into a noir detective's office and crack a series of cases, from simple thefts to
+              murders, by querying the evidence database.
+            </p>
+            <ul class="tags" aria-label="Details">
+              <li>6 cases</li>
+              <li>SQLite</li>
+            </ul>
+            <div class="button-row">
+              <a class="button primary" href="sqlnoir/">Play SQL Noir</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-label">MURDER MYSTERY</p>
+            <h3>SQL Murder Mystery</h3>
+            <p>
+              A murder happened in SQL City. Find the police report, follow the witnesses, and
+              track down the killer and whoever was behind it.
+            </p>
+            <ul class="tags" aria-label="Details">
+              <li>1 case</li>
+              <li>SQLite</li>
+            </ul>
+            <div class="button-row">
+              <a class="button primary" href="sql-murder-mystery/">Play the mystery</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-label">ADVENTURE</p>
+            <h3>SQLab Island</h3>
+            <p>
+              Your plane crashed on an island. Talk to the villagers, earn gold, and find a way home,
+              one query at a time.
+            </p>
+            <ul class="tags" aria-label="Details">
+              <li>Story</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <div class="button-row">
+              <a class="button primary" href="sqlab-island/">Play SQLab Island</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits">
+      <div class="container">
+        <h2>Credits</h2>
+        <p class="section-intro">These games were made by other people and are hosted here under their open licenses.</p>
+        <div class="grid three">
+          <article class="card">
+            <h3>SQL Noir</h3>
+            <p>By Hristo Bogoev and contributors. MIT License.</p>
+            <p class="project-link"><a href="https://github.com/hristo2612/SQLNoir" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+          </article>
+          <article class="card">
+            <h3>SQL Murder Mystery</h3>
+            <p>By Joon Park and Cathy He, Northwestern University Knight Lab. Code MIT, content CC BY-SA 4.0.</p>
+            <p class="project-link"><a href="https://github.com/NUKnightLab/sql-mysteries" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+          </article>
+          <article class="card">
+            <h3>SQLab Island</h3>
+            <p>By Aristide Grange, adapted from SQL Island by Johannes Schildgen. CC BY-SA 4.0. The browser player was built for this site.</p>
+            <p class="project-link"><a href="https://github.com/laowantong/sqlab_island" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Rhaelyxs</p>
+    <p>Built with care and plain HTML &amp; CSS.</p>
+  </footer>
+  <a class="games-link" href="./" aria-current="page" title="Games">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="0.6"/><circle cx="17.5" cy="13" r="0.6"/></svg>
+    <span>Games</span>
+  </a>
+  <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Switch between dark (moon) and light (sun) mode">
+    <svg class="switch-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="switch-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <span class="switch-thumb" aria-hidden="true">
+      <svg class="thumb-icon moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="thumb-icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </span>
+  </button>
+</body>
+</html>
