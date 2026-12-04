@@ -485,6 +485,33 @@ html.intro-active .intro {
   .games-link { transition: none; }
 }
 
+/* Games link in the header, separated from the brand by a vertical wall */
+.nav-left { display: flex; align-items: center; gap: 1rem; }
+.nav-wall { width: 1px; height: 1.4rem; background: var(--border); }
+.nav-games {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--heading);
+  transition: color 0.2s;
+}
+.nav-games svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-games:hover, .nav-games:focus-visible { text-decoration: none; color: var(--accent); }
+.nav-games:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-games { transition: none; }
+}
+
 /* Footer */
 footer {
   text-align: center;
