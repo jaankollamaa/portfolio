@@ -1,6 +1,3 @@
 # Game files downloaded by deploy/deploy-games.sh (not stored in git)
-games/sqlab-island/vendor/
-games/sqlab-island/dump.sql
-games/sqlab-island/relational_schema_*.svg
 games/sql-murder-mystery/
 games/aurora-files/vendor/

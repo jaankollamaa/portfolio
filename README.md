@@ -16,7 +16,7 @@ Outside of work and studies, I enjoy music, video games, technology, and keeping
 
 ## Games
 
-The `games/` section hosts three open-source SQL games: SQL Noir, SQL Murder Mystery and SQLab Island. They need a server (SQL Noir is a Node.js app), so they work on the self-hosted site, not on GitHub Pages. To install or update them on the Ubuntu server, run this from a clone of this repository:
+The `games/` section hosts four SQL games: SQL Noir, SQL Murder Mystery, SQL Island and The Aurora Files (made for this site). They need a server (SQL Noir is a Node.js app and SQL Island a PHP app), so they work on the self-hosted site, not on GitHub Pages. To install or update them on the Ubuntu server, run this from a clone of this repository:
 
 ```bash
 sudo bash deploy/deploy-games.sh
