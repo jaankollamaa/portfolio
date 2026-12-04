@@ -4,7 +4,7 @@
 #   /                          the portfolio (with the new Games button)
 #   /games/                    games hub page
 #   /games/sql-murder-mystery/ NUKnightLab/sql-mysteries   (static files)
-#   /games/sqlab-island/       laowantong/sqlab_island     (static files + PGlite)
+#   /games/sql-island/         jschildgen/sql-island       (PHP app outside the web root, Apache only)
 #   /games/aurora-files/       The Aurora Files            (made for this site, static files + sql.js)
 #   /games/sqlnoir             hristo2612/SQLNoir          (Next.js app on localhost:$SQLNOIR_PORT,
 #                                                           reverse-proxied by nginx/Apache)
@@ -20,7 +20,6 @@ DOMAIN="${DOMAIN:-rhaelyxs.dev}"
 SQLNOIR_PORT="${SQLNOIR_PORT:-3005}"
 SQLNOIR_BASE="/games/sqlnoir"
 SRC_DIR="${SRC_DIR:-/opt/rhaelyxs-games}"   # where the game repositories are cloned
-PGLITE_VERSION="0.6.1"
 SQLJS_VERSION="1.12.0"
 DOMAIN_RE="$(printf '%s' "$DOMAIN" | sed 's/[.]/[.]/g')"   # domain as a regex (dots matched literally)
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -104,7 +103,7 @@ clone_or_update() { # <github owner/repo> <directory>
 }
 say "Downloading the games"
 clone_or_update NUKnightLab/sql-mysteries "$SRC_DIR/sql-mysteries"
-clone_or_update laowantong/sqlab_island  "$SRC_DIR/sqlab_island"
+clone_or_update jschildgen/sql-island     "$SRC_DIR/sql-island"
 clone_or_update hristo2612/SQLNoir        "$SRC_DIR/sqlnoir"
 
 # ---------------------------------------------------------------- SQL Murder Mystery
@@ -114,21 +113,37 @@ mkdir -p "$MM"
 rsync -a --delete --exclude '.git' --exclude 'CNAME' --exclude '*.pdf' --exclude 'requirements.txt' \
   "$SRC_DIR/sql-mysteries"/ "$MM"/
 
-# ---------------------------------------------------------------- SQLab Island
-say "Installing SQLab Island"
-ISLAND="$SITE_ROOT/games/sqlab-island"
-mkdir -p "$ISLAND/vendor"
-cp "$SRC_DIR/sqlab_island/en/postgresql/output/dump.sql" "$ISLAND/dump.sql"
-cp "$SRC_DIR/sqlab_island/en/assets/relational_schema_dark.svg"  "$ISLAND/"
-cp "$SRC_DIR/sqlab_island/en/assets/relational_schema_light.svg" "$ISLAND/"
-if [ ! -f "$ISLAND/vendor/pglite/.version" ] || [ "$(cat "$ISLAND/vendor/pglite/.version")" != "$PGLITE_VERSION" ]; then
-  TMP="$(mktemp -d)"
-  (cd "$TMP" && npm pack -q "@electric-sql/pglite@$PGLITE_VERSION" >/dev/null && tar -xzf ./*.tgz)
-  rm -rf "$ISLAND/vendor/pglite"
-  cp -r "$TMP/package/dist" "$ISLAND/vendor/pglite"
-  echo "$PGLITE_VERSION" > "$ISLAND/vendor/pglite/.version"
-  rm -rf "$TMP"
+# ---------------------------------------------------------------- SQL Island
+# The original SQL Island is a PHP app: each player gets their own small SQLite
+# file on the server. It is installed outside the web root, Apache maps
+# /games/sql-island to it, and its data folders are not reachable over HTTP.
+SQLISLAND_WWW="$SRC_DIR/sql-island-www"
+if [ "$WEBSERVER" = apache ]; then
+  say "Installing SQL Island (PHP)"
+  apt-get install -y -qq libapache2-mod-php php-cli php-sqlite3 php-mbstring php-gd >/dev/null
+  mkdir -p "$SQLISLAND_WWW"
+  # Code is replaced on every run; players' databases (DBs/) and logs (Logs/) are kept.
+  # sqli.tar.gz in the repository holds other players' query logs: never served.
+  rsync -a --delete --exclude '.git' --exclude 'sqli.tar.gz' --exclude '/DBs/' --exclude '/Logs/' \
+    "$SRC_DIR/sql-island"/ "$SQLISLAND_WWW"/
+  mkdir -p "$SQLISLAND_WWW/DBs/save" "$SQLISLAND_WWW/Logs" "$SRC_DIR/db"
+  chown -R root:root "$SQLISLAND_WWW"
+  chown -R www-data:www-data "$SQLISLAND_WWW/DBs" "$SQLISLAND_WWW/Logs" "$SRC_DIR/db"
+  # cert.php keeps finished-game certificates in ../db/certs.sqlite3
+  sudo -u www-data php -r '$d = new PDO("sqlite:'"$SRC_DIR"'/db/certs.sqlite3");
+    $d->exec("CREATE TABLE IF NOT EXISTS certs(cert_id char(10) PRIMARY KEY, game_id varchar(80), name varchar(50), game_time timestamp DEFAULT current_timestamp)");'
+  # Remove databases of games nobody touched for 30 days.
+  cat > /etc/cron.daily/sql-island-cleanup <<CRON
+#!/bin/sh
+find "$SQLISLAND_WWW/DBs" -maxdepth 1 -name '*.sqlite' -mtime +30 -delete
+find "$SQLISLAND_WWW/Logs" -maxdepth 1 -name '*.log.sql' -mtime +30 -delete
+CRON
+  chmod 755 /etc/cron.daily/sql-island-cleanup
+else
+  warn "SQL Island needs PHP; this script only sets that up for Apache, so it was skipped."
 fi
+# SQLab Island was replaced by SQL Island: remove its leftover downloaded files.
+rm -rf "${SITE_ROOT:?}/games/sqlab-island"
 
 # ---------------------------------------------------------------- The Aurora Files
 say "Installing The Aurora Files"
@@ -205,19 +220,6 @@ location ^~ $SQLNOIR_BASE {
     proxy_set_header Connection "upgrade";
 }
 
-# PostgreSQL-in-the-browser files used by SQLab Island.
-location ^~ /games/sqlab-island/vendor/ {
-    types {
-        text/javascript js mjs;
-        application/wasm wasm;
-        application/octet-stream data;
-        application/gzip gz;
-    }
-    default_type application/octet-stream;
-    gzip on;
-    gzip_types application/wasm application/octet-stream text/javascript;
-    expires 7d;
-}
 NGINX
   [ -n "$SITE_CONF" ] || die "No nginx config for $DOMAIN found; add 'include $SNIPPET;' to its server block yourself."
   if ! grep -q "include $SNIPPET;" "$SITE_CONF"; then
@@ -242,10 +244,29 @@ ProxyPassReverse $SQLNOIR_BASE http://127.0.0.1:$SQLNOIR_PORT$SQLNOIR_BASE
 RequestHeader set X-Forwarded-Proto "https" env=HTTPS
 AddType application/wasm .wasm
 AddType text/javascript .mjs
+
+# SQL Island (PHP), installed outside the web root.
+Redirect permanent /games/sqlab-island /games/sql-island
+Alias /games/sql-island $SQLISLAND_WWW
+<Directory $SQLISLAND_WWW>
+    Options -Indexes
+    AllowOverride None
+    Require all granted
+    DirectoryIndex index.php
+    # Code libraries, translations and docs are not meant to be opened directly.
+    <FilesMatch "(\.class\.php|\.csv|\.txt|\.md|\.sqlite|\.gz|LICENSE)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+# Players' databases, query logs and the PDF library: server-side only, never served.
+<DirectoryMatch "^$SQLISLAND_WWW/(DBs|Logs|tcpdf)(/|$)">
+    Require all denied
+</DirectoryMatch>
 APACHE
   a2enconf -q rhaelyxs-games >/dev/null
   if apache2ctl configtest 2>/dev/null; then
-    systemctl reload apache2
+    # restart (not reload): installing PHP may have switched Apache's MPM module
+    systemctl restart apache2
   else
     apache2ctl configtest || true
     a2disconf -q rhaelyxs-games >/dev/null
@@ -263,9 +284,25 @@ check() { # <url>
   code="$(curl -sk -o /dev/null -w '%{http_code}' -L --resolve "$DOMAIN:443:127.0.0.1" --resolve "$DOMAIN:80:127.0.0.1" "$1" || true)"
   printf '  %-55s %s\n' "$1" "$code"
 }
-for path in / /games/ /games/sql-murder-mystery/ /games/sqlab-island/ /games/sqlab-island/dump.sql /games/aurora-files/ /games/aurora-files/vendor/sql-wasm.wasm "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
+for path in / /games/ /games/sql-murder-mystery/ /games/sql-island/ /games/aurora-files/ /games/aurora-files/vendor/sql-wasm.wasm "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
   check "http://$DOMAIN$path"
 done
+if [ "$WEBSERVER" = apache ]; then
+  check "http://$DOMAIN/games/sql-island/query.php?query=continue"
+  echo "  These must say 403 (private SQL Island data):"
+  check "http://$DOMAIN/games/sql-island/Logs/"
+  check "http://$DOMAIN/games/sql-island/DBs/"
+  check "http://$DOMAIN/games/sql-island/DB.class.php"
+  # A real game step: the first exercise must come back from the server.
+  J="$(mktemp)"
+  if curl -sk -L -c "$J" -b "$J" --resolve "$DOMAIN:443:127.0.0.1" --resolve "$DOMAIN:80:127.0.0.1" \
+       "http://$DOMAIN/games/sql-island/query.php?query=continue" | grep -q '"exercise"'; then
+    echo "  SQL Island game server answers correctly."
+  else
+    warn "SQL Island did not return its first exercise. See: tail -n 30 /var/log/apache2/error.log"
+  fi
+  rm -f "$J"
+fi
 echo
-echo "All lines above should say 200. If SQLNoir does not, see: journalctl -u sqlnoir -n 50"
+echo "The other lines above should say 200. If SQLNoir does not, see: journalctl -u sqlnoir -n 50"
 echo "Backup of the previous site: $BACKUP"
