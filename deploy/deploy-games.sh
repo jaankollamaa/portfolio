@@ -20,6 +20,7 @@ SQLNOIR_PORT="${SQLNOIR_PORT:-3005}"
 SQLNOIR_BASE="/games/sqlnoir"
 SRC_DIR="${SRC_DIR:-/opt/rhaelyxs-games}"   # where the game repositories are cloned
 PGLITE_VERSION="0.6.1"
+DOMAIN_RE="$(printf '%s' "$DOMAIN" | sed 's/[.]/[.]/g')"   # domain as a regex (dots matched literally)
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 say()  { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
@@ -41,16 +42,16 @@ say "Web server: $WEBSERVER"
 
 # Find the config file and document root that serve $DOMAIN.
 if [ "$WEBSERVER" = nginx ]; then
-  SITE_CONF="$(grep -rlE "^\s*server_name\s[^;]*\b${DOMAIN//./\\.}\b" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -n1 || true)"
+  SITE_CONF="$(grep -RlE "^\s*server_name\s[^;]*\b${DOMAIN_RE}\b" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -n1 || true)"
   [ -n "$SITE_CONF" ] && SITE_CONF="$(readlink -f "$SITE_CONF")"
   DETECTED_ROOT="$( [ -n "$SITE_CONF" ] && grep -E "^\s*root\s" "$SITE_CONF" | head -n1 | sed -E 's/^\s*root\s+([^;]+);.*/\1/' || true)"
 else
-  SITE_CONF="$(grep -rliE "^\s*Server(Name|Alias)\s.*\b${DOMAIN//./\\.}\b" /etc/apache2/sites-enabled 2>/dev/null | head -n1 || true)"
+  SITE_CONF="$(grep -RliE "^\s*Server(Name|Alias)\s.*\b${DOMAIN_RE}\b" /etc/apache2/sites-enabled 2>/dev/null | head -n1 || true)"
   [ -n "$SITE_CONF" ] && SITE_CONF="$(readlink -f "$SITE_CONF")"
   DETECTED_ROOT="$( [ -n "$SITE_CONF" ] && grep -iE "^\s*DocumentRoot\s" "$SITE_CONF" | head -n1 | awk '{print $2}' | tr -d '"' || true)"
 fi
 SITE_ROOT="${SITE_ROOT:-$DETECTED_ROOT}"
-[ -n "$SITE_ROOT" ] || die "Could not find the web root for $DOMAIN. Re-run with SITE_ROOT=/path/to/site sudo -E bash deploy/deploy-games.sh"
+[ -n "$SITE_ROOT" ] || die "Could not find the web root for $DOMAIN. Re-run with: sudo SITE_ROOT=/path/to/site bash deploy/deploy-games.sh"
 [ -d "$SITE_ROOT" ] || die "Web root $SITE_ROOT does not exist."
 SITE_ROOT="$(readlink -f "$SITE_ROOT")"
 echo "Site config: ${SITE_CONF:-not found}"
@@ -208,7 +209,7 @@ NGINX
   if ! grep -q "include $SNIPPET;" "$SITE_CONF"; then
     cp "$SITE_CONF" "$SITE_CONF.bak-games"
     # Add the include right after every server_name line that names the domain.
-    sed -i -E "/^\s*server_name\s[^;]*\b${DOMAIN//./\\.}\b/a\    include $SNIPPET;" "$SITE_CONF"
+    sed -i -E "/^\s*server_name\s[^;]*\b${DOMAIN_RE}\b/a\    include $SNIPPET;" "$SITE_CONF"
   fi
   if nginx -t 2>/dev/null; then
     systemctl reload nginx
