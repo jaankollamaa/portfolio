@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SQLab Island: a SQL adventure game, playable in the browser.">
+  <meta name="theme-color" content="#0f1218">
+  <title>SQLab Island | Rhaelyxs</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="island.css">
+  <script src="../../script.js"></script>
+  <script type="module" src="island.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav island-nav">
+      <a class="brand" href="../">← Games</a>
+      <span class="island-title">🏝 SQLab Island</span>
+      <button class="button island-reset" id="reset" type="button" title="Throw away your changes to the database and start the adventure from the beginning">Restart game</button>
+    </div>
+  </header>
+
+  <main id="main" class="island-main">
+    <div class="island-layout">
+      <section class="island-panel island-story" aria-labelledby="story-heading">
+        <h2 id="story-heading">Story</h2>
+        <div id="story" class="story-log" aria-live="polite">
+          <div class="story-entry intro-entry">
+            <p><strong>How to play.</strong> Your plane has crashed on an island. You explore it by
+              writing SQL queries against a PostgreSQL database that runs entirely in your browser.</p>
+            <p>Each step of the story gives you a task. Your answer query produces a
+              <em>token</em> (a big number). Run <code>SELECT decrypt(token)</code> with that
+              number to read the next part of the story.</p>
+            <p>Start the adventure with:</p>
+            <pre><code>SELECT decrypt(42)</code></pre>
+            <p class="muted">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run a query. Your
+              progress is saved in this browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="island-panel island-work" aria-labelledby="query-heading">
+        <h2 id="query-heading">Query</h2>
+        <label class="visually-hidden" for="sql">SQL query</label>
+        <textarea id="sql" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="7">SELECT decrypt(42)</textarea>
+        <div class="query-actions">
+          <button class="button primary" id="run" type="button" disabled>Run query</button>
+          <span id="status" class="status" role="status">Starting the database…</span>
+        </div>
+        <div id="results" class="results"></div>
+
+        <details class="schema">
+          <summary>Database schema</summary>
+          <div id="schema-tables" class="schema-tables"></div>
+          <div id="schema-diagram" class="schema-diagram"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>SQLab Island by Aristide Grange, adapted from SQL Island by Johannes Schildgen ·
+      <a href="https://github.com/laowantong/sqlab_island" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+    <p>Runs on <a href="https://pglite.dev" target="_blank" rel="noopener noreferrer">PGlite</a> (PostgreSQL in WebAssembly).</p>
+  </footer>
+
+  <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Switch between dark (moon) and light (sun) mode">
+    <svg class="switch-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="switch-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <span class="switch-thumb" aria-hidden="true">
+      <svg class="thumb-icon moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="thumb-icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </span>
+  </button>
+</body>
+</html>
