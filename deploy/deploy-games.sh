@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Installs the portfolio and its three SQL games on an Ubuntu web server.
+# Installs the portfolio and its four SQL games on an Ubuntu web server.
 #
 #   /                          the portfolio (with the new Games button)
 #   /games/                    games hub page
 #   /games/sql-murder-mystery/ NUKnightLab/sql-mysteries   (static files)
 #   /games/sqlab-island/       laowantong/sqlab_island     (static files + PGlite)
+#   /games/aurora-files/       The Aurora Files            (made for this site, static files + sql.js)
 #   /games/sqlnoir             hristo2612/SQLNoir          (Next.js app on localhost:$SQLNOIR_PORT,
 #                                                           reverse-proxied by nginx/Apache)
 #
@@ -20,6 +21,7 @@ SQLNOIR_PORT="${SQLNOIR_PORT:-3005}"
 SQLNOIR_BASE="/games/sqlnoir"
 SRC_DIR="${SRC_DIR:-/opt/rhaelyxs-games}"   # where the game repositories are cloned
 PGLITE_VERSION="0.6.1"
+SQLJS_VERSION="1.12.0"
 DOMAIN_RE="$(printf '%s' "$DOMAIN" | sed 's/[.]/[.]/g')"   # domain as a regex (dots matched literally)
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -125,6 +127,18 @@ if [ ! -f "$ISLAND/vendor/pglite/.version" ] || [ "$(cat "$ISLAND/vendor/pglite/
   rm -rf "$ISLAND/vendor/pglite"
   cp -r "$TMP/package/dist" "$ISLAND/vendor/pglite"
   echo "$PGLITE_VERSION" > "$ISLAND/vendor/pglite/.version"
+  rm -rf "$TMP"
+fi
+
+# ---------------------------------------------------------------- The Aurora Files
+say "Installing The Aurora Files"
+AURORA="$SITE_ROOT/games/aurora-files"
+mkdir -p "$AURORA/vendor"
+if [ ! -f "$AURORA/vendor/.version" ] || [ "$(cat "$AURORA/vendor/.version")" != "$SQLJS_VERSION" ]; then
+  TMP="$(mktemp -d)"
+  (cd "$TMP" && npm pack -q "sql.js@$SQLJS_VERSION" >/dev/null && tar -xzf ./*.tgz)
+  cp "$TMP/package/dist/sql-wasm.js" "$TMP/package/dist/sql-wasm.wasm" "$AURORA/vendor/"
+  echo "$SQLJS_VERSION" > "$AURORA/vendor/.version"
   rm -rf "$TMP"
 fi
 
@@ -249,7 +263,7 @@ check() { # <url>
   code="$(curl -sk -o /dev/null -w '%{http_code}' -L --resolve "$DOMAIN:443:127.0.0.1" --resolve "$DOMAIN:80:127.0.0.1" "$1" || true)"
   printf '  %-55s %s\n' "$1" "$code"
 }
-for path in / /games/ /games/sql-murder-mystery/ /games/sqlab-island/ /games/sqlab-island/dump.sql "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
+for path in / /games/ /games/sql-murder-mystery/ /games/sqlab-island/ /games/sqlab-island/dump.sql /games/aurora-files/ /games/aurora-files/vendor/sql-wasm.wasm "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
   check "http://$DOMAIN$path"
 done
 echo

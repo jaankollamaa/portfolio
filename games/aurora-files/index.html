@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Aurora Files: solve museum crimes with SQL. Two cases, basic and advanced, playable in the browser.">
+  <meta name="theme-color" content="#0f1218">
+  <title>The Aurora Files | Rhaelyxs</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="aurora.css">
+  <script src="../../script.js"></script>
+  <script src="vendor/sql-wasm.js"></script>
+  <script type="module" src="aurora.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav aurora-nav">
+      <a class="brand" href="../">← Games</a>
+      <a class="aurora-title" href="#">The Aurora Files</a>
+      <span class="aurora-progress" id="progress"></span>
+    </div>
+  </header>
+
+  <main id="main" class="aurora-main">
+    <!-- Lobby: pick a case -->
+    <section id="lobby" class="aurora-lobby" hidden>
+      <p class="eyebrow">Aurora Museum of Natural History · Investigations desk</p>
+      <h1>The Aurora <span class="gradient-text">Files</span></h1>
+      <p class="lead">
+        Strange things happen at the Aurora Museum after closing time. You have read access to the
+        museum's databases and one tool: SQL. Pick a case, question the data, and name the culprit.
+      </p>
+      <div class="grid two" id="case-list"></div>
+    </section>
+
+    <!-- A single case -->
+    <section id="case" class="aurora-case" hidden>
+      <div class="case-heading">
+        <a href="#" class="back-link">← All cases</a>
+        <p class="eyebrow" id="case-meta"></p>
+        <h1 id="case-title"></h1>
+      </div>
+
+      <div class="case-layout">
+        <div class="case-side">
+          <article class="aurora-panel">
+            <h2>Case brief</h2>
+            <div id="case-brief"></div>
+          </article>
+
+          <article class="aurora-panel">
+            <h2>Objectives</h2>
+            <ol id="case-objectives" class="objectives"></ol>
+          </article>
+
+          <article class="aurora-panel">
+            <h2>Hints</h2>
+            <ol id="case-hints" class="hints"></ol>
+            <button class="button" id="hint-button" type="button">Show a hint</button>
+          </article>
+
+          <article class="aurora-panel">
+            <h2><label for="notes">Notes</label></h2>
+            <textarea id="notes" class="notes" rows="6" placeholder="Suspects, badge IDs, times... saved in this browser."></textarea>
+          </article>
+        </div>
+
+        <div class="case-work">
+          <article class="aurora-panel">
+            <h2><label for="sql">SQL console</label></h2>
+            <textarea id="sql" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="7"></textarea>
+            <div class="query-actions">
+              <button class="button primary" id="run" type="button" disabled>Run query</button>
+              <button class="button" id="reset-db" type="button" title="Reload the case database, undoing any changes you made to it" disabled>Reset data</button>
+              <span id="status" class="status" role="status">Loading the case database…</span>
+            </div>
+            <div id="results" class="results"></div>
+          </article>
+
+          <article class="aurora-panel">
+            <h2>Database tables</h2>
+            <p class="muted">Click a table to preview its first rows.</p>
+            <div id="schema" class="schema-tables"></div>
+          </article>
+
+          <article class="aurora-panel" id="submit-panel">
+            <h2><label for="answer" id="answer-label">Name the culprit</label></h2>
+            <form id="answer-form" class="answer-form">
+              <input id="answer" name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="First and last name">
+              <button class="button primary" type="submit">Close the case</button>
+            </form>
+            <p id="answer-feedback" class="answer-feedback" role="status"></p>
+            <div id="solution" class="solution" hidden></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>The Aurora Files: an original SQL mystery made for rhaelyxs.dev. All people, places and events are fictional.</p>
+    <p>Runs on <a href="https://sql.js.org" target="_blank" rel="noopener noreferrer">sql.js</a> (SQLite in WebAssembly).</p>
+  </footer>
+
+  <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Switch between dark (moon) and light (sun) mode">
+    <svg class="switch-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="switch-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <span class="switch-thumb" aria-hidden="true">
+      <svg class="thumb-icon moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="thumb-icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </span>
+  </button>
+</body>
+</html>
