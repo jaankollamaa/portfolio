@@ -1,25 +1,49 @@
-# Jaan Kollamaa — Personal Portfolio
+# Rhaelyxs — Personal Portfolio
 
-A personal portfolio website introducing me, **Jaan Kollamaa**, my professional background, interests, and ongoing journey into software development.
+The personal portfolio of **Jaan Kollamaa**: technical support specialist, software development student and technology enthusiast.
 
-🌐 **Live website:** [jaankollamaa.github.io/portfoolio](https://jaankollamaa.github.io/portfoolio)  
+🌐 **Live website:** [rhaelyxs.dev](https://rhaelyxs.dev)  
 💻 **GitHub:** [github.com/jaankollamaa](https://github.com/jaankollamaa)  
 🔗 **LinkedIn:** [linkedin.com/in/jaan-kollamaa](https://www.linkedin.com/in/jaan-kollamaa/)
 
-## About
+## What's on the site
 
-I work as a **Senior Technical Support Specialist at Cleveron AS**, where I help diagnose and resolve technical issues and support customers.
-
-Alongside my professional work, I am studying software development and building my programming skills through practical learning. I am interested in understanding how technology works, finding thoughtful solutions to problems, and gradually turning ideas into useful software.
-
-Outside of work and studies, I enjoy music, video games, technology, and keeping stick insects.
+| Section | Contents |
+| --- | --- |
+| **Header** | Rhaelyxs brand and a link to the Games section, plus a dark/light theme switch |
+| **Hero** | Intro with a rotating "I'm into…" line |
+| **About** | Background in technical support and a hands-on approach to learning |
+| **Experience** | Senior Technical Support Specialist at Cleveron AS (Jul 2022 – present, with the running duration) |
+| **Development journey** | Studying software development and exploring practical solutions with technology |
+| **Projects** | [HomeFix](https://github.com/jaankollamaa/homefix) and [SubTrack](https://github.com/jaankollamaa/subtrack), both in progress |
+| **Outside the screen** | Music, video games and technology |
+| **Connect** | LinkedIn and GitHub |
 
 ## Games
 
-The `games/` section hosts four SQL games: SQL Noir, SQL Murder Mystery, SQL Island and The Aurora Files (made for this site). They need a server (SQL Noir is a Node.js app and SQL Island a PHP app), so they work on the self-hosted site, not on GitHub Pages. To install or update them on the Ubuntu server, run this from a clone of this repository:
+The `games/` section hosts four SQL games you can play in the browser:
+
+- **SQL Noir** — detective cases solved with queries
+- **SQL Murder Mystery** — the classic SQL mystery from Knight Lab
+- **SQL Island** — an adventure game that teaches SQL
+- **The Aurora Files** — an original mystery made for this site
+
+SQL Noir is a Node.js app and SQL Island is a PHP app, so the games need a server and don't work on GitHub Pages. To install or update them on the Ubuntu server, run this from a clone of this repository:
 
 ```bash
 sudo bash deploy/deploy-games.sh
+```
+
+## Tech
+
+Plain HTML, CSS and JavaScript, with no build step and no framework.
+
+## Project layout
+
+```
+index.html, styles.css, script.js   the portfolio
+games/                              games hub and the hosted games
+deploy/                             server install and update scripts
 ```
 
 Made by [Jaan Kollamaa](https://github.com/jaankollamaa).
