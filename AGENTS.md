@@ -1,35 +1,39 @@
 # AGENTS.md
 
-Selle projekti töövoo reeglid. Neid järgivad nii inimene kui ka AI-abiline. Samu põhimõtteid kasutatakse ka hobiprojektides.
+Workflow rules for this project, followed by both people and AI assistants. The same principles also apply to hobby projects.
 
-## Issue'd ja vastuvõtukriteeriumid
+## Language
 
-- Iga sisulise muudatuse jaoks luuakse enne töö alustamist GitHubi issue.
-- Igal issue'l on vastuvõtukriteeriumid märkeruutudena (`- [ ] ...`). Kriteerium peab olema kontrollitav.
-- Issue loetakse valmis, kui kõik kriteeriumid on täidetud ja üle kontrollitud.
+- Everything is written in English: code, documentation, issues, comments, branch names and commit messages.
 
-## Connextra vormis pealkirjad ja veateated
+## Issues and acceptance criteria
 
-- Issue pealkiri on Connextra vormis: **„<rollina> soovin <mida>, et <miks>“**.
-  Näide: „Mängijana soovin mängu lähtestada, et saaksin otsast alustada“.
-- Ka veateated (bug'id) pealkirjastatakse samas vormis. Näide: „Mängijana soovin, et õige päring loetaks õigeks, et saaksin edasi mängida“.
-- Vea kirjelduses on: sammud vea kordamiseks, oodatud tulemus ja tegelik tulemus.
+- Every substantial change gets a GitHub issue before work starts.
+- Every issue has acceptance criteria as checkboxes (`- [ ] ...`). Each criterion must be verifiable.
+- An issue is done when all criteria are met and checked.
 
-## Duplikaatide kontrollimine
+## Connextra-style titles and bug reports
 
-- Enne uue issue loomist otsitakse olemasolevate seast (nii avatud kui ka suletud), kas sama asi on juba kirjas.
-- Duplikaadi korral uut issue'd ei looda, vaid täiendatakse olemasolevat.
+- Issue titles use the Connextra form: **"As a <role>, I want <what>, so that <why>"**.
+  Example: "As a player, I want to reset the game, so that I can start over".
+- Bug reports are titled the same way. Example: "As a player, I want a correct query to be accepted, so that I can continue playing".
+- A bug description has: steps to reproduce, expected result and actual result.
 
-## Eraldi tööharud
+## Checking for duplicates
 
-- Iga issue jaoks tehakse eraldi tööharu nimega `task/<number>-<lühikirjeldus>`.
-- `main`-harusse otse ei commit'ita.
+- Before creating an issue, search the existing ones (open and closed) for the same thing.
+- If it is a duplicate, do not create a new issue; add to the existing one.
 
-## Ühendamine pärast kinnitust
+## Separate work branches
 
-Muudatus ühendatakse alles siis, kui projekti omanik on selle kinnitanud. Seejärel:
+- Every issue gets its own branch named `task/<number>-<short-description>`.
+- Do not commit directly to `main`.
 
-1. ühendatakse muudatused **ühe commit'ina** `main`-harusse;
-2. tehakse `git push`;
-3. suletakse issue;
-4. kustutatakse tööharu.
+## Merging after approval
+
+A change is merged only after the project owner has approved it. Then:
+
+1. merge the changes into `main` **as one commit**;
+2. `git push`;
+3. close the issue;
+4. delete the work branch.

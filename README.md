@@ -6,39 +6,39 @@ The personal portfolio of **Jaan Kollamaa**: technical support specialist, softw
 💻 **GitHub:** [github.com/jaankollamaa](https://github.com/jaankollamaa)  
 🔗 **LinkedIn:** [linkedin.com/in/jaan-kollamaa](https://www.linkedin.com/in/jaan-kollamaa/)
 
-## SQL-mäng „The Aurora Files“
+## SQL game: The Aurora Files
 
-**Mäng:** [https://rhaelyxs.dev/aurora-files/](https://rhaelyxs.dev/aurora-files/)
+**Play:** [https://rhaelyxs.dev/aurora-files/](https://rhaelyxs.dev/aurora-files/)
 
-Mängija on muuseumi uurija, kes peab leidma kadunud meteoriidi Aurora Star ja selle taga olevad inimesed. Mäng on inglise keeles.
+You are a museum investigator who has to find the missing Aurora Star meteorite and the people behind its theft.
 
-### Mängujuhend
+### How to play
 
-1. Vali avalehel juhtum. Neli juhtumit avanevad järjest: järgmine avaneb, kui eelmine on lahendatud.
-2. Loe ülesannet. Seal on kirjas eesmärk, vajalikud tabelid, veerud, nende seosed ja SQL-i võimalused, mida tuleb kasutada.
-3. Kirjuta päring ja käivita see nupuga **Run query** või klahvidega Ctrl + Enter.
-4. Õige tulemus või andmemuudatus avab vihje ja järgmise ülesande. Vea korral saad tagasisidet ja võid uuesti proovida.
-5. Mäng on läbi, kui kõik neli juhtumit on suletud (**4 / 4 cases closed**).
+1. Pick a case on the start page. The four cases unlock in order: the next one opens when the previous one is solved.
+2. Read the task. It shows the goal, the tables, columns and relations you need, and the SQL features to use.
+3. Write a query and run it with **Run query** or Ctrl + Enter.
+4. A correct result or data change reveals a clue and the next task. If it is wrong, you get feedback and can try again.
+5. The game is finished when all four cases are closed (**4 / 4 cases closed**).
 
-- **Autocomplete** lülitub sisse ja välja klahvidega **Ctrl + Space** (või nupuga). Soovituse võtab vastu **Tab**, teise saab valida nooleklahvidega.
-- **Reset data** taastab andmed praeguse ülesande algseisu.
-- **Reset game** kustutab kogu edenemise ja alustab otsast.
+- **Autocomplete** is turned on and off with **Ctrl + Space** (or its button). **Tab** accepts a suggestion and the arrow keys choose another.
+- **Reset data** restores the data to the start of the current task.
+- **Reset game** deletes all progress and starts over.
 
-### Andmebaasisüsteem
+### Database system
 
-SQLite 3.45.2, mis töötab brauseris [sql.js](https://sql.js.org) 1.12.0 abil. Iga mängija andmebaas on tema enda brauseris.
+SQLite 3.45.2, running in the browser through [sql.js](https://sql.js.org) 1.12.0. Every player's database is in their own browser.
 
-### Kohustuslikud SQL-i võimalused
+### Mandatory SQL features
 
-Tähis „2.4“ tähendab juhtumi 2 ülesannet 4.
+"2.4" means task 4 of case 2.
 
-| Nr | Võimalus | Ülesanded |
+| No. | Feature | Tasks |
 | --- | --- | --- |
-| 1 | SELECT | 1.1 ja kõik teised päringuülesanded |
-| 2 | FROM | 1.1 ja kõik teised päringuülesanded |
+| 1 | SELECT | 1.1 and every other query task |
+| 2 | FROM | 1.1 and every other query task |
 | 3 | DISTINCT | 3.2, 4.1 |
 | 4 | WHERE | 1.1, 1.2, 3.1 |
-| 5 | Võrdlused | 1.2, 1.3, 2.1, 4.8 |
+| 5 | Comparisons | 1.2, 1.3, 2.1, 4.8 |
 | 6 | AND | 1.3, 1.5, 4.2 |
 | 7 | OR | 3.1, 4.4 |
 | 8 | IN | 1.4, 2.2, 4.2 |
@@ -53,7 +53,7 @@ Tähis „2.4“ tähendab juhtumi 2 ülesannet 4.
 | 17 | UPDATE | 3.4, 4.5 |
 | 18 | DELETE | 3.3, 4.7 |
 
-Juhtum 4 kasutab üksi kõiki 18 võimalust.
+Case 4 alone uses all 18 features.
 
 ## What's on the site
 
