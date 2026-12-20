@@ -10,7 +10,7 @@ The personal portfolio of **Jaan Kollamaa**: technical support specialist, softw
 
 | Section | Contents |
 | --- | --- |
-| **Header** | Rhaelyxs brand and a Games link to The Aurora Files, plus a dark/light theme switch |
+| **Header** | Rhaelyxs brand and a link to The Aurora Files, plus a dark/light theme switch |
 | **Hero** | Intro with a rotating "I'm into…" line |
 | **About** | Background in technical support and a hands-on approach to learning |
 | **Experience** | Senior Technical Support Specialist at Cleveron AS (Jul 2022 – present, with the running duration) |
