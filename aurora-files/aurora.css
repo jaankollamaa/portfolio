@@ -114,3 +114,16 @@ code, pre, .sql-input, .result-block table, .notes { font-family: ui-monospace, 
 .clues { margin: 0; padding-left: 1.25rem; font-size: 0.92rem; }
 .clues li { margin-bottom: 0.4rem; }
 .clues:empty::after { content: "Solve tasks to collect clues."; color: var(--muted); margin-left: -1.25rem; }
+
+/* Autocomplete */
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.suggestions[hidden] { display: none; }
+.suggestions li {
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font: 0.85rem ui-monospace, SFMono-Regular, Consolas, monospace;
+  cursor: pointer;
+}
+.suggestions li[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }

@@ -3,6 +3,7 @@
 // Tasks are solved in order. The game checks what a query returns, or what it
 // changed in the database, never the text of the query's answer.
 import { CASES } from "./cases.js?v=3";
+import { setupAutocomplete } from "./autocomplete.js?v=3";
 
 const MAX_ROWS = 500;
 const store = {
@@ -234,6 +235,7 @@ async function openCase(c) {
   els.notes.value = store.get("notes:" + c.id, "");
   els.sql.value = store.get("sql:" + c.id, "");
   els.results.replaceChildren();
+  autocomplete.close();
   renderProgress();
   window.scrollTo(0, 0);
 
@@ -316,6 +318,15 @@ function runQuery() {
     setStatus("The query failed.", true);
   }
 }
+
+// ---------- Autocomplete ----------
+const autocomplete = setupAutocomplete({
+  input: els.sql,
+  list: $("suggestions"),
+  toggle: $("ac-toggle"),
+  store,
+  getSchema: () => db ? Object.fromEntries(tableNames(db).map((t) => [t, columnsOf(db, t).map(([name]) => name)])) : {},
+});
 
 // ---------- Routing ----------
 function route() {

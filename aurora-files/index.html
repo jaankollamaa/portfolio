@@ -78,12 +78,15 @@
         <div class="case-work">
           <article class="aurora-panel">
             <h2><label for="sql">SQL console</label></h2>
-            <textarea id="sql" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="7" placeholder="Write your query here"></textarea>
+            <textarea id="sql" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="7" placeholder="Write your query here" aria-describedby="ac-help"></textarea>
+            <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
             <div class="query-actions">
               <button class="button primary" id="run" type="button" disabled>Run query</button>
               <button class="button" id="reset-db" type="button" title="Undo your data changes and go back to the start of this task" disabled>Reset data</button>
+              <button class="button" id="ac-toggle" type="button" aria-pressed="false">Autocomplete: off (Ctrl + Space)</button>
               <span id="status" class="status" role="status">Loading the case database…</span>
             </div>
+            <p id="ac-help" class="muted">With autocomplete on, press Tab to accept a suggestion and the arrow keys to choose another.</p>
             <div id="results" class="results"></div>
           </article>
 
