@@ -6,6 +6,55 @@ The personal portfolio of **Jaan Kollamaa**: technical support specialist, softw
 💻 **GitHub:** [github.com/jaankollamaa](https://github.com/jaankollamaa)  
 🔗 **LinkedIn:** [linkedin.com/in/jaan-kollamaa](https://www.linkedin.com/in/jaan-kollamaa/)
 
+## SQL-mäng „The Aurora Files“
+
+**Mäng:** [https://rhaelyxs.dev/aurora-files/](https://rhaelyxs.dev/aurora-files/)
+
+Mängija on muuseumi uurija, kes peab leidma kadunud meteoriidi Aurora Star ja selle taga olevad inimesed. Mäng on inglise keeles.
+
+### Mängujuhend
+
+1. Vali avalehel juhtum. Neli juhtumit avanevad järjest: järgmine avaneb, kui eelmine on lahendatud.
+2. Loe ülesannet. Seal on kirjas eesmärk, vajalikud tabelid, veerud, nende seosed ja SQL-i võimalused, mida tuleb kasutada.
+3. Kirjuta päring ja käivita see nupuga **Run query** või klahvidega Ctrl + Enter.
+4. Õige tulemus või andmemuudatus avab vihje ja järgmise ülesande. Vea korral saad tagasisidet ja võid uuesti proovida.
+5. Mäng on läbi, kui kõik neli juhtumit on suletud (**4 / 4 cases closed**).
+
+- **Autocomplete** lülitub sisse ja välja klahvidega **Ctrl + Space** (või nupuga). Soovituse võtab vastu **Tab**, teise saab valida nooleklahvidega.
+- **Reset data** taastab andmed praeguse ülesande algseisu.
+- **Reset game** kustutab kogu edenemise ja alustab otsast.
+
+### Andmebaasisüsteem
+
+SQLite 3.45.2, mis töötab brauseris [sql.js](https://sql.js.org) 1.12.0 abil. Iga mängija andmebaas on tema enda brauseris.
+
+### Kohustuslikud SQL-i võimalused
+
+Tähis „2.4“ tähendab juhtumi 2 ülesannet 4.
+
+| Nr | Võimalus | Ülesanded |
+| --- | --- | --- |
+| 1 | SELECT | 1.1 ja kõik teised päringuülesanded |
+| 2 | FROM | 1.1 ja kõik teised päringuülesanded |
+| 3 | DISTINCT | 3.2, 4.1 |
+| 4 | WHERE | 1.1, 1.2, 3.1 |
+| 5 | Võrdlused | 1.2, 1.3, 2.1, 4.8 |
+| 6 | AND | 1.3, 1.5, 4.2 |
+| 7 | OR | 3.1, 4.4 |
+| 8 | IN | 1.4, 2.2, 4.2 |
+| 9 | LIKE | 1.1, 1.5, 3.3, 4.2 |
+| 10 | ORDER BY | 1.3, 2.2, 2.4, 4.6 |
+| 11 | LIMIT | 2.2, 2.4, 4.6 |
+| 12 | INNER JOIN | 2.2, 2.5, 4.6 |
+| 13 | COUNT | 2.2, 4.8 |
+| 14 | SUM | 2.4, 3.5, 4.6 |
+| 15 | GROUP BY | 2.2, 2.4, 4.6 |
+| 16 | INSERT | 1.6, 2.6, 3.6, 4.3, 4.9 |
+| 17 | UPDATE | 3.4, 4.5 |
+| 18 | DELETE | 3.3, 4.7 |
+
+Juhtum 4 kasutab üksi kõiki 18 võimalust.
+
 ## What's on the site
 
 | Section | Contents |
