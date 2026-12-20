@@ -5,7 +5,8 @@
 #   /games/                    games hub page
 #   /games/sql-murder-mystery/ NUKnightLab/sql-mysteries   (static files)
 #   /games/sql-island/         jschildgen/sql-island       (PHP app outside the web root, Apache only)
-#   /games/aurora-files/       The Aurora Files            (made for this site, static files + sql.js)
+#   /aurora-files/             The Aurora Files            (made for this site, static files + sql.js)
+#   /games/aurora-files/       old address, redirects to /aurora-files/
 #   /games/sqlnoir             hristo2612/SQLNoir          (Next.js app on localhost:$SQLNOIR_PORT,
 #                                                           reverse-proxied by nginx/Apache)
 #
@@ -147,7 +148,7 @@ rm -rf "${SITE_ROOT:?}/games/sqlab-island"
 
 # ---------------------------------------------------------------- The Aurora Files
 say "Installing The Aurora Files"
-AURORA="$SITE_ROOT/games/aurora-files"
+AURORA="$SITE_ROOT/aurora-files"
 mkdir -p "$AURORA/vendor"
 if [ ! -f "$AURORA/vendor/.version" ] || [ "$(cat "$AURORA/vendor/.version")" != "$SQLJS_VERSION" ]; then
   TMP="$(mktemp -d)"
@@ -156,6 +157,10 @@ if [ ! -f "$AURORA/vendor/.version" ] || [ "$(cat "$AURORA/vendor/.version")" !=
   echo "$SQLJS_VERSION" > "$AURORA/vendor/.version"
   rm -rf "$TMP"
 fi
+
+# The game used to live in games/aurora-files/: only the redirect page stays there.
+(cd "${SITE_ROOT:?}/games/aurora-files" 2>/dev/null &&
+  rm -rf aurora.css aurora.js cases.js sealed.json cases vendor) || true
 
 # ---------------------------------------------------------------- SQLNoir
 say "Building SQLNoir (this takes a few minutes)"
@@ -284,7 +289,7 @@ check() { # <url>
   code="$(curl -sk -o /dev/null -w '%{http_code}' -L --resolve "$DOMAIN:443:127.0.0.1" --resolve "$DOMAIN:80:127.0.0.1" "$1" || true)"
   printf '  %-55s %s\n' "$1" "$code"
 }
-for path in / /games/ /games/sql-murder-mystery/ /games/sql-island/ /games/aurora-files/ /games/aurora-files/vendor/sql-wasm.wasm "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
+for path in / /games/ /games/sql-murder-mystery/ /games/sql-island/ /aurora-files/ /aurora-files/vendor/sql-wasm.wasm /games/aurora-files/ "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
   check "http://$DOMAIN$path"
 done
 if [ "$WEBSERVER" = apache ]; then

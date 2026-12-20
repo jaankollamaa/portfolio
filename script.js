@@ -18,10 +18,17 @@
     // Storage can be blocked; fall back to the dark default.
   }
 
-  // Play the intro on every page load (skipped only with "reduce motion").
+  // Play the intro once per visit: not again when coming back to the homepage
+  // in the same tab (also skipped with "reduce motion").
   // Adding the class now (before the page paints) means the overlay is already
   // covering the page on the very first frame.
-  if (!reduceMotion) root.classList.add("intro-active");
+  var introSeen = false;
+  try {
+    introSeen = sessionStorage.getItem("intro-seen") === "1";
+  } catch (e) {
+    // Storage can be blocked; the intro then plays on every load.
+  }
+  if (!reduceMotion && !introSeen) root.classList.add("intro-active");
 
   document.addEventListener("DOMContentLoaded", function () {
     setupThemeSwitch();
@@ -46,6 +53,10 @@
         onDone();
         return;
       }
+
+      try {
+        sessionStorage.setItem("intro-seen", "1");
+      } catch (e) {}
 
       var started = false;
       var finished = false;

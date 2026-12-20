@@ -10,7 +10,7 @@ The personal portfolio of **Jaan Kollamaa**: technical support specialist, softw
 
 | Section | Contents |
 | --- | --- |
-| **Header** | Rhaelyxs brand and a link to the Games section, plus a dark/light theme switch |
+| **Header** | Rhaelyxs brand and a Games link to The Aurora Files, plus a dark/light theme switch |
 | **Hero** | Intro with a rotating "I'm into…" line |
 | **About** | Background in technical support and a hands-on approach to learning |
 | **Experience** | Senior Technical Support Specialist at Cleveron AS (Jul 2022 – present, with the running duration) |
@@ -21,7 +21,7 @@ The personal portfolio of **Jaan Kollamaa**: technical support specialist, softw
 
 ## Games
 
-The `games/` section hosts four SQL games you can play in the browser:
+The site hosts four SQL games you can play in the browser. The Aurora Files has its own page at `aurora-files/`; the other three are in the `games/` section.
 
 - **SQL Noir** — detective cases solved with queries
 - **SQL Murder Mystery** — the classic SQL mystery from Knight Lab
@@ -42,7 +42,8 @@ Plain HTML, CSS and JavaScript, with no build step and no framework.
 
 ```
 index.html, styles.css, script.js   the portfolio
-games/                              games hub and the hosted games
+aurora-files/                       The Aurora Files
+games/                              games hub and the other hosted games
 deploy/                             server install and update scripts
 ```
 
