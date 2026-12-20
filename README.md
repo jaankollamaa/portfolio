@@ -59,7 +59,7 @@ Case 4 alone uses all 18 features.
 
 | Section | Contents |
 | --- | --- |
-| **Header** | Rhaelyxs brand and a link to The Aurora Files, plus a dark/light theme switch |
+| **Header** | Rhaelyxs brand and links to The Aurora Files and Other Games, plus a dark/light theme switch |
 | **Hero** | Intro with a rotating "I'm into…" line |
 | **About** | Background in technical support and a hands-on approach to learning |
 | **Experience** | Senior Technical Support Specialist at Cleveron AS (Jul 2022 – present, with the running duration) |

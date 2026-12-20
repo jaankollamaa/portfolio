@@ -485,3 +485,9 @@ footer {
   font-size: 0.9rem;
 }
 footer p { margin: 0.25rem 0; }
+/* Phones: keep both header links on one line */
+@media (max-width: 480px) {
+  .nav-left { gap: 0.6rem; }
+  .nav-games { font-size: 0.78rem; white-space: nowrap; }
+  .nav-games svg { display: none; }
+}
