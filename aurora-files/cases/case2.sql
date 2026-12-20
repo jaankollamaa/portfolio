@@ -540,3 +540,6 @@ INSERT INTO bank_transfers (from_account, to_account, amount, transfer_date, mem
   ('AC-4631', 'AC-4560', 8325, '2026-02-28', 'shipping'),
   ('AC-4519', 'AC-4660', 4450, '2026-02-28', 'shipping'),
   ('AC-4730', 'AC-4265', 2450, '2026-02-28', 'consulting');
+
+-- The player records the culprit here.
+CREATE TABLE accusations (id INTEGER PRIMARY KEY, suspect TEXT);
