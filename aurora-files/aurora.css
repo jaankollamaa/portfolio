@@ -21,10 +21,10 @@
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
 }
-.level-basic { color: #0f7b4c; background: color-mix(in srgb, #2fbf71 18%, transparent); }
-.level-advanced { color: #b4471f; background: color-mix(in srgb, #f07a3e 18%, transparent); }
-:root:not([data-theme="light"]) .level-basic { color: #6fe0a5; }
-:root:not([data-theme="light"]) .level-advanced { color: #ffab7a; }
+.level-basic, .level-intermediate { color: #0f7b4c; background: color-mix(in srgb, #2fbf71 18%, transparent); }
+.level-advanced, .level-finale { color: #b4471f; background: color-mix(in srgb, #f07a3e 18%, transparent); }
+:root:not([data-theme="light"]) .level-basic, :root:not([data-theme="light"]) .level-intermediate { color: #6fe0a5; }
+:root:not([data-theme="light"]) .level-advanced, :root:not([data-theme="light"]) .level-finale { color: #ffab7a; }
 .case-state { font-size: 0.8rem; color: var(--muted); }
 .case-state.is-solved { color: var(--accent); font-weight: 700; }
 
@@ -103,28 +103,14 @@ code, pre, .sql-input, .result-block table, .notes { font-family: ui-monospace, 
 .schema-table ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 .col-type { color: var(--muted); font-size: 0.75rem; }
 
-/* Answer */
-.answer-form { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.answer-form input { flex: 1 1 14rem; }
-.answer-form .button { margin: 0; }
-.answer-feedback { margin: 0.75rem 0 0; min-height: 1.5em; font-weight: 600; }
-.answer-feedback.is-right { color: #2fbf71; }
-.answer-feedback.is-wrong { color: #e5484d; }
-.shake { animation: shake 0.4s; }
-@keyframes shake {
-  20%, 60% { transform: translateX(-6px); }
-  40%, 80% { transform: translateX(6px); }
-}
-.solution {
-  margin-top: 1rem;
-  padding: 1rem 1.1rem;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-}
-.case-closed { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.solution pre { margin: 0; padding: 0.7rem 0.9rem; border-radius: 8px; background: var(--bg); overflow-x: auto; font-size: 0.82rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  .shake { animation: none; }
-}
+/* Current task and clues */
+.task-panel { border-color: var(--accent); }
+.task-panel .tags { margin: 0 0 0.75rem; }
+.task-feedback { font-weight: 600; }
+.task-feedback:empty { display: none; }
+.task-feedback.is-right { color: #2fbf71; }
+.task-feedback.is-wrong { color: #e5484d; }
+.hint-text { font-size: 0.92rem; }
+.clues { margin: 0; padding-left: 1.25rem; font-size: 0.92rem; }
+.clues li { margin-bottom: 0.4rem; }
+.clues:empty::after { content: "Solve tasks to collect clues."; color: var(--muted); margin-left: -1.25rem; }

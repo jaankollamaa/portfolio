@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Aurora Files: solve museum crimes with SQL. Two cases, basic and advanced, playable in the browser.">
+  <meta name="description" content="The Aurora Files: solve museum crimes with SQL. Playable in the browser.">
   <meta name="theme-color" content="#0f1218">
   <title>The Aurora Files | Rhaelyxs</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="aurora.css">
+  <link rel="stylesheet" href="aurora.css?v=3">
   <script src="../script.js"></script>
   <script src="vendor/sql-wasm.js"></script>
-  <script type="module" src="aurora.js"></script>
+  <script type="module" src="aurora.js?v=3"></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,8 +29,12 @@
       <p class="eyebrow">Aurora Museum of Natural History · Investigations desk</p>
       <h1>The Aurora <span class="gradient-text">Files</span></h1>
       <p class="lead">
-        Strange things happen at the Aurora Museum after closing time. You have read access to the
-        museum's databases and one tool: SQL. Pick a case, question the data, and name the culprit.
+        Strange things happen at the Aurora Museum after closing time. You have access to the
+        museum's databases and one tool: SQL.
+      </p>
+      <p class="lead">
+        <strong>How to play:</strong> open a case, read the current task, write a query and run it.
+        A correct result (or change) reveals a clue and the next task. Close every case to win.
       </p>
       <div class="grid two" id="case-list"></div>
     </section>
@@ -50,30 +54,34 @@
             <div id="case-brief"></div>
           </article>
 
-          <article class="aurora-panel">
-            <h2>Objectives</h2>
-            <ol id="case-objectives" class="objectives"></ol>
-          </article>
-
-          <article class="aurora-panel">
-            <h2>Hints</h2>
-            <ol id="case-hints" class="hints"></ol>
+          <article class="aurora-panel task-panel">
+            <h2 id="task-title"></h2>
+            <p id="task-goal"></p>
+            <p id="task-needs" class="muted"></p>
+            <ul id="task-tools" class="tags" aria-label="Use these SQL tools"></ul>
+            <p id="task-feedback" class="task-feedback" role="status"></p>
+            <p id="hint" class="hint-text" hidden></p>
             <button class="button" id="hint-button" type="button">Show a hint</button>
           </article>
 
           <article class="aurora-panel">
+            <h2>Clues</h2>
+            <ol id="clues" class="clues"></ol>
+          </article>
+
+          <article class="aurora-panel">
             <h2><label for="notes">Notes</label></h2>
-            <textarea id="notes" class="notes" rows="6" placeholder="Suspects, badge IDs, times... saved in this browser."></textarea>
+            <textarea id="notes" class="notes" rows="4" placeholder="Names, badge IDs, times... saved in this browser."></textarea>
           </article>
         </div>
 
         <div class="case-work">
           <article class="aurora-panel">
             <h2><label for="sql">SQL console</label></h2>
-            <textarea id="sql" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="7"></textarea>
+            <textarea id="sql" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="7" placeholder="Write your query here"></textarea>
             <div class="query-actions">
               <button class="button primary" id="run" type="button" disabled>Run query</button>
-              <button class="button" id="reset-db" type="button" title="Reload the case database, undoing any changes you made to it" disabled>Reset data</button>
+              <button class="button" id="reset-db" type="button" title="Undo your data changes and go back to the start of this task" disabled>Reset data</button>
               <span id="status" class="status" role="status">Loading the case database…</span>
             </div>
             <div id="results" class="results"></div>
@@ -83,16 +91,6 @@
             <h2>Database tables</h2>
             <p class="muted">Click a table to preview its first rows.</p>
             <div id="schema" class="schema-tables"></div>
-          </article>
-
-          <article class="aurora-panel" id="submit-panel">
-            <h2><label for="answer" id="answer-label">Name the culprit</label></h2>
-            <form id="answer-form" class="answer-form">
-              <input id="answer" name="answer" type="text" autocomplete="off" spellcheck="false" placeholder="First and last name">
-              <button class="button primary" type="submit">Close the case</button>
-            </form>
-            <p id="answer-feedback" class="answer-feedback" role="status"></p>
-            <div id="solution" class="solution" hidden></div>
           </article>
         </div>
       </div>

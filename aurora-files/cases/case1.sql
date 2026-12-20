@@ -309,3 +309,6 @@ INSERT INTO parking_log (plate, staff_id, entry_time, exit_time) VALUES
   ('XLC 976', 25, '2026-03-13 09:51:00', '2026-03-13 19:33:00'),
   ('AUR 477', 12, '2026-03-14 01:18:00', '2026-03-14 01:51:00'),
   ('TRV 177', 3, '2026-03-14 06:55:00', NULL);
+
+-- The player records the culprit here.
+CREATE TABLE accusations (id INTEGER PRIMARY KEY, suspect TEXT);

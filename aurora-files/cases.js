@@ -1,61 +1,78 @@
 // Case files for The Aurora Files. The databases are in cases/*.sql.
-// The endings (sealed.json) are encrypted with the correct answer, so they
-// can only be read by solving the case.
+// Every task is checked against the database itself:
+//   ref     a query that produces the expected result (or, with change: true,
+//           a statement that produces the expected data)
+//   ordered the rows must be in the same order
+//   tools   SQL features the task asks the player to practise
 export const CASES = [
   {
-    id: "basic",
+    id: "case1",
     level: "Basic",
     number: "Case 01",
     title: "The Missing Meteorite",
     teaser: "The Aurora Star vanished from a locked display case overnight. No broken glass, no forced doors.",
-    skills: ["SELECT", "WHERE", "LIKE", "BETWEEN", "ORDER BY"],
-    db: "cases/basic.sql",
+    db: "cases/case1.sql",
     brief: [
-      "It is Saturday morning, 14 March 2026, at the Aurora Museum of Natural History. The cleaning crew has just reported that the museum's most famous object, the Aurora Star meteorite, is gone.",
-      "The director wants the thief's name before the press finds out. You have read access to the museum's records: staff list, incident reports, witness statements, key-card logs and the staff car park log.",
+      "It is Saturday morning, 14 March 2026, at the Aurora Museum of Natural History. The museum's most famous object, the Aurora Star meteorite, is gone.",
+      "Work through the museum's records one task at a time and put the thief's name on file before the press finds out.",
     ],
-    objectives: [
-      "Find the incident report about the missing meteorite.",
-      "Work out which key cards were used at the door the thief escaped through.",
-      "Find out who those key cards belong to.",
-      "Read what the witnesses said and check their stories against the logs.",
-      "Name the thief.",
+    steps: [
+      {
+        goal: "Find the incident report that mentions the Aurora Star. Show its id and description.",
+        needs: "incident_reports (id, description)",
+        tables: ["incident_reports"],
+        tools: ["SELECT", "FROM", "WHERE", "LIKE"],
+        ref: "SELECT id, description FROM incident_reports WHERE description LIKE '%Aurora Star%'",
+        hint: "LIKE '%text%' finds rows where the text appears anywhere in the column.",
+        clue: "Report no. 9: the case was opened with a staff key card at 01:42, and the thief probably left through the East Service Door.",
+      },
+      {
+        goal: "Read the witness statements for that incident. Show who spoke and what they said.",
+        needs: "witness_statements (incident_id, witness_name, statement). witness_statements.incident_id = incident_reports.id",
+        tables: ["witness_statements"],
+        tools: ["WHERE", "COMPARE"],
+        ref: "SELECT witness_name, statement FROM witness_statements WHERE incident_id = 9",
+        hint: "Use the id of the report you just found.",
+        clue: "The night guard saw a grey Restoration apron at about 01:45, then a car with a number plate ending in 77.",
+      },
+      {
+        goal: "Which key cards opened the East Service Door between 01:00 and 02:00 on 14 March? Show badge_id and swipe_time, earliest first.",
+        needs: "badge_swipes (badge_id, door, swipe_time). Times are text such as '2026-03-14 01:30:00'",
+        tables: ["badge_swipes"],
+        tools: ["AND", "COMPARE", "ORDER BY"],
+        ordered: true,
+        ref: "SELECT badge_id, swipe_time FROM badge_swipes WHERE door = 'East Service Door' AND swipe_time >= '2026-03-14 01:00' AND swipe_time < '2026-03-14 02:00' ORDER BY swipe_time",
+        hint: "Combine three conditions with AND: the door, swipe_time >= the start and swipe_time < the end.",
+        clue: "Three cards used the door. Their badge numbers are your suspect list.",
+      },
+      {
+        goal: "Who owns those three key cards? Show name and role.",
+        needs: "staff (name, role, badge_id). staff.badge_id = badge_swipes.badge_id",
+        tables: ["staff"],
+        tools: ["IN"],
+        ref: "SELECT name, role FROM staff WHERE badge_id IN ('B-117', 'B-342', 'B-204')",
+        hint: "badge_id IN ('...', '...', '...') matches any value in the list.",
+        clue: "A night guard and two conservators. Two of them work in Restoration, where the grey aprons are.",
+      },
+      {
+        goal: "Which car with a plate ending in 77 left the car park on 14 March before 06:00? Show plate and staff_id.",
+        needs: "parking_log (plate, staff_id, exit_time). parking_log.staff_id = staff.id",
+        tables: ["parking_log"],
+        tools: ["LIKE", "AND"],
+        ref: "SELECT plate, staff_id FROM parking_log WHERE plate LIKE '%77' AND exit_time >= '2026-03-14' AND exit_time < '2026-03-14 06:00'",
+        hint: "plate LIKE '%77' matches plates that end in 77. Limit exit_time from both sides.",
+        clue: "Only one car fits. Look up its owner by staff id, then decide whom to accuse.",
+      },
+      {
+        goal: "Name the thief: add one row to accusations with the suspect's full name.",
+        needs: "accusations (suspect), staff (id, name)",
+        tables: ["accusations"],
+        tools: ["INSERT"],
+        change: true,
+        ref: "INSERT INTO accusations (suspect) SELECT name FROM staff WHERE id = 12",
+        hint: "INSERT INTO accusations (suspect) VALUES ('First Last');",
+        clue: "Case closed. Mara Lind, the conservator, hid the Aurora Star in her workshop. But she says she was only following instructions from someone who deals in forgeries...",
+      },
     ],
-    hints: [
-      "Start with the incident reports. Try: SELECT * FROM incident_reports WHERE location LIKE '%Meteorite%';",
-      "The report says the thief probably left through the East Service Door. Look in badge_swipes for that door on the night of the theft, for example between '2026-03-14 01:00' and '2026-03-14 02:00'.",
-      "Each swipe has a badge_id. The staff table tells you who owns each badge: SELECT * FROM staff WHERE badge_id IN ('...', '...');",
-      "The witness_statements table has an incident_id. Read every statement for the meteorite incident.",
-      "The night guard remembered part of a number plate. Search parking_log with LIKE '%77' and check which car left the car park that night.",
-    ],
-    answerLabel: "Who stole the Aurora Star? (full name)",
-  },
-  {
-    id: "advanced",
-    level: "Advanced",
-    number: "Case 02",
-    title: "The Forged Collection",
-    teaser: "Six paintings sold at auction turned out to be fakes. Someone organised it, and someone paid for silence.",
-    skills: ["JOIN", "GROUP BY", "HAVING", "Subqueries", "Date functions"],
-    db: "cases/advanced.sql",
-    brief: [
-      "In February 2026 the Aurora Museum sent twenty paintings bought at recent auctions to Northlight Laboratory for routine testing. Six of them came back as forgeries, even though every one had been certified as authentic before it was sold.",
-      "Fakes this good need an expert to vouch for them, and experts like that do not work for free. Follow the certificates and then follow the money. Your target is not the forger or the seller: find the mastermind who paid for the whole operation.",
-    ],
-    objectives: [
-      "Identify the six forged artworks.",
-      "Find the appraiser who certified all of them as authentic.",
-      "Find that appraiser's bank account.",
-      "Find who paid the appraiser shortly after each forged painting was sold.",
-      "Trace that payer to a real person and name the mastermind.",
-    ],
-    hints: [
-      "Northlight Laboratory's results are in appraisals. Which artworks got the verdict 'forgery'?",
-      "Count, per appraiser, how many of the forged artworks they called 'authentic'. Use a subquery for the forged IDs, then GROUP BY appraiser_id with HAVING. Join people to see the names.",
-      "accounts links account numbers to their owners. owner_type tells you whether owner_id points to people or companies.",
-      "Join bank_transfers with auction_lots so that each transfer into the appraiser's account is matched with forged sales in the 7 days before it: transfer_date BETWEEN auction_date AND date(auction_date, '+7 days'). Then count matched sales per sender.",
-      "One account paid after every single forged sale, and it belongs to a company. companies.registered_owner_id points to the person behind it.",
-    ],
-    answerLabel: "Who is the mastermind? (full name)",
   },
 ];
