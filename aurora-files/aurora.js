@@ -358,6 +358,18 @@ els.hintButton.addEventListener("click", () => { els.hint.hidden = false; els.hi
 els.notes.addEventListener("input", () => store.set("notes:" + current.id, els.notes.value));
 window.addEventListener("hashchange", route);
 
+// Reset game: forget all progress, notes and queries. The autocomplete setting stays.
+$("reset-game").addEventListener("click", () => {
+  if (!window.confirm("Reset the whole game? All progress, notes and saved queries will be deleted.")) return;
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("aurora:") && key !== "aurora:autocomplete") localStorage.removeItem(key);
+    }
+  } catch (e) { /* nothing was saved */ }
+  if (location.hash) location.hash = "";
+  else route();
+});
+
 // Show the lobby or case straight away; the database engine loads in the background.
 route();
 window.initSqlJs({ locateFile: (file) => "vendor/" + file })

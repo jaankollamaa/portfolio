@@ -127,3 +127,7 @@ code, pre, .sql-input, .result-block table, .notes { font-family: ui-monospace, 
   cursor: pointer;
 }
 .suggestions li[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+/* Reset game */
+.aurora-status { display: flex; align-items: center; gap: 0.75rem; }
+.reset-game { padding: 0.35rem 0.85rem; font-size: 0.8rem; }
