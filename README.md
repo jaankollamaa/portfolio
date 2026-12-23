@@ -64,7 +64,7 @@ Case 4 alone uses all 18 features.
 | **About** | Background in technical support and a hands-on approach to learning |
 | **Experience** | Senior Technical Support Specialist at Cleveron AS (Jul 2022 – present, with the running duration) |
 | **Development journey** | Studying software development and exploring practical solutions with technology |
-| **Projects** | [HomeFix](https://github.com/jaankollamaa/homefix) and [SubTrack](https://github.com/jaankollamaa/subtrack), both in progress |
+| **Projects** | [HomeFix](https://github.com/jaankollamaa/homefix) (in progress) and SubTrack (done, private) |
 | **Outside the screen** | Music, video games and technology |
 | **Connect** | LinkedIn and GitHub |
 

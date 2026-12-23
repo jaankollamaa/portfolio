@@ -491,3 +491,8 @@ footer p { margin: 0.25rem 0; }
   .nav-games { font-size: 0.78rem; white-space: nowrap; }
   .nav-games svg { display: none; }
 }
+
+/* Finished projects and projects without a public link */
+.badge-done { background: color-mix(in srgb, #2fbf71 18%, transparent); color: #6fe0a5; border-color: color-mix(in srgb, #2fbf71 45%, transparent); }
+:root[data-theme="light"] .badge-done { color: #0f7b4c; }
+.private-note { color: var(--muted); }
