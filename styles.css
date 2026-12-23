@@ -496,3 +496,20 @@ footer p { margin: 0.25rem 0; }
 .badge-done { background: color-mix(in srgb, #2fbf71 18%, transparent); color: #6fe0a5; border-color: color-mix(in srgb, #2fbf71 45%, transparent); }
 :root[data-theme="light"] .badge-done { color: #0f7b4c; }
 .private-note { color: var(--muted); }
+
+/* Mystery project: spans the full row, dashed and a little shimmery */
+.card-mystery { border-style: dashed; }
+@media (min-width: 700px) {
+  .card-mystery { grid-column: 1 / -1; }
+}
+.card-mystery h3 { letter-spacing: 0.08em; }
+.badge-soon {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: mystery-pulse 2.8s ease-in-out infinite;
+}
+@keyframes mystery-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) {
+  .badge-soon { animation: none; }
+}
