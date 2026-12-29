@@ -113,6 +113,7 @@ MM="$SITE_ROOT/games/sql-murder-mystery"
 mkdir -p "$MM"
 rsync -a --delete --exclude '.git' --exclude 'CNAME' --exclude '*.pdf' --exclude 'requirements.txt' \
   "$SRC_DIR/sql-mysteries"/ "$MM"/
+bash "$REPO_DIR/deploy/patch-games.sh" mystery "$MM"
 
 # ---------------------------------------------------------------- SQL Island
 # The original SQL Island is a PHP app: each player gets their own small SQLite
@@ -121,12 +122,13 @@ rsync -a --delete --exclude '.git' --exclude 'CNAME' --exclude '*.pdf' --exclude
 SQLISLAND_WWW="$SRC_DIR/sql-island-www"
 if [ "$WEBSERVER" = apache ]; then
   say "Installing SQL Island (PHP)"
-  apt-get install -y -qq libapache2-mod-php php-cli php-sqlite3 php-mbstring php-gd >/dev/null
+  apt-get install -y -qq libapache2-mod-php php-cli php-sqlite3 php-mbstring php-gd php-tcpdf >/dev/null
   mkdir -p "$SQLISLAND_WWW"
   # Code is replaced on every run; players' databases (DBs/) and logs (Logs/) are kept.
   # sqli.tar.gz in the repository holds other players' query logs: never served.
   rsync -a --delete --exclude '.git' --exclude 'sqli.tar.gz' --exclude '/DBs/' --exclude '/Logs/' \
     "$SRC_DIR/sql-island"/ "$SQLISLAND_WWW"/
+  bash "$REPO_DIR/deploy/patch-games.sh" island "$SQLISLAND_WWW" "$DOMAIN"
   mkdir -p "$SQLISLAND_WWW/DBs/save" "$SQLISLAND_WWW/Logs" "$SRC_DIR/db"
   chown -R root:root "$SQLISLAND_WWW"
   chown -R www-data:www-data "$SQLISLAND_WWW/DBs" "$SQLISLAND_WWW/Logs" "$SRC_DIR/db"

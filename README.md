@@ -83,6 +83,8 @@ SQL Noir is a Node.js app and SQL Island is a PHP app, so the games need a serve
 sudo bash deploy/deploy-games.sh
 ```
 
+The script also adjusts the installed copies of the other games (`deploy/patch-games.sh` and `deploy/sqlnoir-patch.sh`): it removes analytics, adds a link back to this site and fixes SQL Island's layout and certificate.
+
 ## Tech
 
 Plain HTML, CSS and JavaScript, with no build step and no framework.

@@ -1,0 +1,28 @@
+<!-- Added by deploy/patch-games.sh: keeps SQL Island's tutorial bubble and table list on screen. -->
+<style>
+  .site-back { display: block; padding: 6px 12px; font: 14px/1.4 sans-serif; background: #333; color: #fff; text-align: right; }
+  .site-back:hover, .site-back:focus { color: #fff; text-decoration: underline; }
+  .joyride-tip-guide { max-width: calc(100vw - 16px); }
+  #tablelist, #tablelist .save-button { max-width: 100%; }
+  #tablelist .save-button { box-sizing: border-box; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; margin-left: 0; margin-right: 0; }
+  #tablelist .save-button > .columns { float: none; width: auto; }
+</style>
+<script>
+  // The tutorial library can place its bubble partly outside the window.
+  (function () {
+    function keepInside() {
+      document.querySelectorAll(".joyride-tip-guide").forEach(function (tip) {
+        if (!tip.offsetWidth) return;
+        var left = parseFloat(tip.style.left) || 0;
+        var max = document.documentElement.clientWidth - tip.offsetWidth - 8;
+        var wanted = Math.max(8, Math.min(left, max));
+        if (Math.abs(wanted - left) > 0.5) tip.style.left = wanted + "px";
+      });
+    }
+    new MutationObserver(keepInside).observe(document.body, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ["style"]
+    });
+    window.addEventListener("resize", keepInside);
+    keepInside();
+  })();
+</script>

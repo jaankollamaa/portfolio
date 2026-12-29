@@ -131,3 +131,12 @@ code, pre, .sql-input, .result-block table, .notes { font-family: ui-monospace, 
 /* Reset game */
 .aurora-status { display: flex; align-items: center; gap: 0.75rem; }
 .reset-game { padding: 0.35rem 0.85rem; font-size: 0.8rem; }
+
+/* Phones: the query box comes straight after the task */
+@media (max-width: 999px) {
+  .case-side, .case-work { display: contents; }
+  .case-side > *, .case-work > * { min-width: 0; order: 3; }
+  .case-side > :first-child { order: 0; }
+  .case-side > .task-panel { order: 1; }
+  .case-work > :first-child { order: 2; }
+}

@@ -52,4 +52,11 @@ export const createServerSupabaseClient = async () => {
 };
 TS
 
+# 4. No analytics here, so no cookie banner: PostHog has no key, and Vercel
+#    Analytics only works on Vercel (it caused 404 errors). Add a link back.
+LAYOUT="src/app/[locale]/layout.tsx"
+sed -i -E '/^import \{ (Analytics|CookieConsent) \} from/d; /<(Analytics|CookieConsent) \/>/d' "$LAYOUT"
+sed -i '/<body className=/a\        <a href="/games/" style={{ display: "block", padding: "6px 12px", fontSize: 14 }}>\&larr; Games at rhaelyxs.dev<\/a>' "$LAYOUT"
+grep -q 'href="/games/"' "$LAYOUT" || echo "Warning: could not add the back link to SQLNoir."
+
 echo "SQLNoir patched for base path $BASE."
