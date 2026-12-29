@@ -43,12 +43,13 @@ fi
 say "Web server: $WEBSERVER"
 
 # Find the config file and document root that serve $DOMAIN.
+# The domain must match as a whole name: "subtrack.rhaelyxs.dev" is another site.
 if [ "$WEBSERVER" = nginx ]; then
-  SITE_CONF="$(grep -RlE "^\s*server_name\s[^;]*\b${DOMAIN_RE}\b" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -n1 || true)"
+  SITE_CONF="$(grep -RlE "^\s*server_name\s([^;]*\s)?${DOMAIN_RE}(\s|;|$)"/etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -n1 || true)"
   [ -n "$SITE_CONF" ] && SITE_CONF="$(readlink -f "$SITE_CONF")"
   DETECTED_ROOT="$( [ -n "$SITE_CONF" ] && grep -E "^\s*root\s" "$SITE_CONF" | head -n1 | sed -E 's/^\s*root\s+([^;]+);.*/\1/' || true)"
 else
-  SITE_CONF="$(grep -RliE "^\s*Server(Name|Alias)\s.*\b${DOMAIN_RE}\b" /etc/apache2/sites-enabled 2>/dev/null | head -n1 || true)"
+  SITE_CONF="$(grep -RliE "^\s*Server(Name|Alias)\s+(.*\s)?${DOMAIN_RE}(\s|$)" /etc/apache2/sites-enabled 2>/dev/null | head -n1 || true)"
   [ -n "$SITE_CONF" ] && SITE_CONF="$(readlink -f "$SITE_CONF")"
   DETECTED_ROOT="$( [ -n "$SITE_CONF" ] && grep -iE "^\s*DocumentRoot\s" "$SITE_CONF" | head -n1 | awk '{print $2}' | tr -d '"' || true)"
 fi
@@ -56,6 +57,10 @@ SITE_ROOT="${SITE_ROOT:-$DETECTED_ROOT}"
 [ -n "$SITE_ROOT" ] || die "Could not find the web root for $DOMAIN. Re-run with: sudo SITE_ROOT=/path/to/site bash deploy/deploy-games.sh"
 [ -d "$SITE_ROOT" ] || die "Web root $SITE_ROOT does not exist."
 SITE_ROOT="$(readlink -f "$SITE_ROOT")"
+# Never copy the portfolio into the folder of another project.
+if [ -d "$SITE_ROOT/.git" ] && [ "$SITE_ROOT" != "$(readlink -f "$REPO_DIR")" ]; then
+  die "$SITE_ROOT is a different Git repository. Re-run with: sudo SITE_ROOT=$REPO_DIR bash deploy/deploy-games.sh"
+fi
 echo "Site config: ${SITE_CONF:-not found}"
 echo "Web root:    $SITE_ROOT"
 echo "Repository:  $REPO_DIR"
@@ -232,7 +237,7 @@ NGINX
   if ! grep -q "include $SNIPPET;" "$SITE_CONF"; then
     cp "$SITE_CONF" "$SITE_CONF.bak-games"
     # Add the include right after every server_name line that names the domain.
-    sed -i -E "/^\s*server_name\s[^;]*\b${DOMAIN_RE}\b/a\    include $SNIPPET;" "$SITE_CONF"
+    sed -i -E "/^\s*server_name\s([^;]*\s)?${DOMAIN_RE}(\s|;|$)/a\    include $SNIPPET;" "$SITE_CONF"
   fi
   if nginx -t 2>/dev/null; then
     systemctl reload nginx

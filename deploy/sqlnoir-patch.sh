@@ -57,6 +57,9 @@ TS
 LAYOUT="src/app/[locale]/layout.tsx"
 sed -i -E '/^import \{ (Analytics|CookieConsent) \} from/d; /<(Analytics|CookieConsent) \/>/d' "$LAYOUT"
 sed -i '/<body className=/a\        <a href="/games/" style={{ display: "block", padding: "6px 12px", fontSize: 14 }}>\&larr; Games at rhaelyxs.dev<\/a>' "$LAYOUT"
+# A plain <a> is deliberate (<Link> would add the base path). Without this line
+# Next.js's lint rule fails the whole build.
+sed -i '/<a href="\/games\/"/i\        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}' "$LAYOUT"
 grep -q 'href="/games/"' "$LAYOUT" || echo "Warning: could not add the back link to SQLNoir."
 
 echo "SQLNoir patched for base path $BASE."
