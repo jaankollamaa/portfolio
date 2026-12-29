@@ -62,7 +62,8 @@ Case 4 alone uses all 18 features.
 | **Header** | Rhaelyxs brand and links to The Aurora Files and Other Games, plus a dark/light theme switch |
 | **Hero** | Intro with a rotating "I'm into…" line |
 | **About** | Background in technical support and a hands-on approach to learning |
-| **Experience** | Senior Technical Support Specialist at Cleveron AS (Jul 2022 – present, with the running duration) |
+| **Experience** | Roles at Cleveron AS (Jul 2022 – present, with the running duration of the current one) and an internship at ATR Haldused OÜ |
+| **Education** | Software developer and IT junior specialist studies at Viljandi Kutseõppekeskus |
 | **Development journey** | Studying software development and exploring practical solutions with technology |
 | **Projects** | [HomeFix](https://github.com/jaankollamaa/homefix) (in progress) and SubTrack (done, private) |
 | **Outside the screen** | Music, video games and technology |

@@ -520,3 +520,7 @@ footer p { margin: 0.25rem 0; }
 /* Games page: back link and theme switch on the right */
 .nav-right { display: flex; align-items: center; gap: 1rem; }
 .nav > .theme-switch { margin-left: auto; }
+
+/* Experience and education descriptions */
+.duties { margin: 0; padding-left: 1.2rem; }
+.duties li + li { margin-top: 0.35rem; }

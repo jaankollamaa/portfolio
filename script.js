@@ -310,7 +310,7 @@
   });
 })();
 // Experience badge: append how long the role has lasted (e.g. "4 yrs 5 mos")
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
   var badge = document.getElementById("exp-badge");
   if (!badge) return;
   var p = badge.dataset.start.split("-");
@@ -321,4 +321,4 @@
   if (y) parts.push(y + (y === 1 ? " yr" : " yrs"));
   if (m) parts.push(m + (m === 1 ? " mo" : " mos"));
   badge.append(" · " + parts.join(" "));
-})();
+});
