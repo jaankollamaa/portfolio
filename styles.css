@@ -524,3 +524,10 @@ footer p { margin: 0.25rem 0; }
 /* Experience and education descriptions */
 .duties { margin: 0; padding-left: 1.2rem; }
 .duties li + li { margin-top: 0.35rem; }
+
+/* Narrow screens: a smaller logo, and header links that are easier to tap.
+   The negative margin keeps the header the same height. */
+@media (max-width: 799px) {
+  .profile-image { max-width: 200px; margin: 0 auto; }
+  .nav-games { padding: 0.6rem 0; margin: -0.6rem 0; }
+}

@@ -233,7 +233,6 @@
       var phrases = [
         "solving problems",
         "learning to code",
-        "building SQL detective games",
         "tinkering with technology"
       ];
       var phraseIndex = 0;
