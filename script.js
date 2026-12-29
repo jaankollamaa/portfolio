@@ -33,7 +33,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     setupThemeSwitch();
     setupSpotlightCards();
-    setupMagneticButtons();
     setupMouseBackground();
 
     // Scroll reveal and the typing line wait until the intro is over.
@@ -129,45 +128,6 @@
           card.style.setProperty("--mx", event.clientX - rect.left + "px");
           card.style.setProperty("--my", event.clientY - rect.top + "px");
         });
-      });
-    }
-
-    // ---------- Magnetic buttons ----------
-    // When the pointer comes within a short distance of a button, the button
-    // leans toward it. Moving away (or leaving the window) lets it spring back.
-    function setupMagneticButtons() {
-      if (reduceMotion || !canHover) return;
-
-      var buttons = document.querySelectorAll(".button");
-      var REACH = 60;     // px around the button where the pull starts
-      var STRENGTH = 0.3; // how much of the distance to the cursor it follows
-      var MAX_MOVE = 14;  // px, so a button never wanders far
-
-      function reset(button) {
-        button.style.transform = "";
-      }
-
-      document.addEventListener("pointermove", function (event) {
-        buttons.forEach(function (button) {
-          var rect = button.getBoundingClientRect();
-          var near =
-            event.clientX > rect.left - REACH && event.clientX < rect.right + REACH &&
-            event.clientY > rect.top - REACH && event.clientY < rect.bottom + REACH;
-
-          if (!near) {
-            reset(button);
-            return;
-          }
-          var dx = (event.clientX - (rect.left + rect.width / 2)) * STRENGTH;
-          var dy = (event.clientY - (rect.top + rect.height / 2)) * STRENGTH;
-          dx = Math.max(-MAX_MOVE, Math.min(MAX_MOVE, dx));
-          dy = Math.max(-MAX_MOVE, Math.min(MAX_MOVE, dy));
-          button.style.transform = "translate(" + dx + "px, " + dy + "px)";
-        });
-      });
-
-      document.documentElement.addEventListener("mouseleave", function () {
-        buttons.forEach(reset);
       });
     }
 

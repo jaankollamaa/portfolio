@@ -127,9 +127,9 @@ h3 { font-size: 1.15rem; }
   color: var(--heading);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.2s ease-out, border-color 0.2s;
+  transition: box-shadow 0.2s ease-out, border-color 0.2s;
 }
-.button:hover, .button:focus-visible { text-decoration: none; border-color: var(--accent); }
+.button:hover, .button:focus-visible { text-decoration: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px 2px color-mix(in srgb, var(--accent) 55%, transparent); }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .profile-image {
   display: block;

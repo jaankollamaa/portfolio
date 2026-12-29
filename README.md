@@ -65,7 +65,7 @@ Case 4 alone uses all 18 features.
 | **Experience** | Roles at Cleveron AS (Jul 2022 – present, with the running duration of the current one) and an internship at ATR Haldused OÜ |
 | **Education** | Software developer and IT junior specialist studies at Viljandi Kutseõppekeskus |
 | **Development journey** | Studying software development and exploring practical solutions with technology |
-| **Projects** | [HomeFix](https://github.com/jaankollamaa/homefix) (in progress) and SubTrack (done, private) |
+| **Projects** | [HomeFix](https://github.com/jaankollamaa/homefix) (done), SubTrack (done, private) and a "To Be Coming" placeholder |
 | **Outside the screen** | Music, video games and technology |
 | **Connect** | LinkedIn and GitHub |
 
