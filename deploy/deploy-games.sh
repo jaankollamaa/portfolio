@@ -112,6 +112,12 @@ clone_or_update NUKnightLab/sql-mysteries "$SRC_DIR/sql-mysteries"
 clone_or_update jschildgen/sql-island     "$SRC_DIR/sql-island"
 clone_or_update hristo2612/SQLNoir        "$SRC_DIR/sqlnoir"
 
+# ---------------------------------------------------------------- HomeFix demo
+say "Installing the HomeFix demo"
+clone_or_update jaankollamaa/homefix "$SRC_DIR/homefix"
+rsync -a --delete --exclude '.git*' --include 'logs.md' --exclude '*.md' --exclude 'docs' --exclude 'tests.html' \
+  "$SRC_DIR/homefix"/ "$SITE_ROOT/homefix"/
+
 # ---------------------------------------------------------------- SQL Murder Mystery
 say "Installing SQL Murder Mystery"
 MM="$SITE_ROOT/games/sql-murder-mystery"
@@ -296,7 +302,7 @@ check() { # <url>
   code="$(curl -sk -o /dev/null -w '%{http_code}' -L --resolve "$DOMAIN:443:127.0.0.1" --resolve "$DOMAIN:80:127.0.0.1" "$1" || true)"
   printf '  %-55s %s\n' "$1" "$code"
 }
-for path in / /games/ /games/sql-murder-mystery/ /games/sql-island/ /aurora-files/ /aurora-files/vendor/sql-wasm.wasm /games/aurora-files/ "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
+for path in / /homefix/ /games/ /games/sql-murder-mystery/ /games/sql-island/ /aurora-files/ /aurora-files/vendor/sql-wasm.wasm /games/aurora-files/ "$SQLNOIR_BASE" "$SQLNOIR_BASE/cases"; do
   check "http://$DOMAIN$path"
 done
 if [ "$WEBSERVER" = apache ]; then

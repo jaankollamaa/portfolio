@@ -85,6 +85,8 @@ sudo bash deploy/deploy-games.sh
 
 The script also adjusts the installed copies of the other games (`deploy/patch-games.sh` and `deploy/sqlnoir-patch.sh`): it removes analytics, adds a link back to this site and fixes SQL Island's layout and certificate.
 
+The server settings (page-not-found page, security headers, blocked documents and the `www` redirect) are in `deploy/apache-site.conf`; its first lines show how to install them. The deploy script also installs the HomeFix demo at `/homefix/`.
+
 ## Tech
 
 Plain HTML, CSS and JavaScript, with no build step and no framework.

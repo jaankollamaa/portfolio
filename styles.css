@@ -536,3 +536,9 @@ footer p { margin: 0.25rem 0; }
 .role { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 .role.project-header { margin-bottom: 0; }
 .role h4 { margin: 0; font-size: 1rem; color: var(--heading); }
+
+/* Project screenshots */
+.project-shot { display: block; width: 100%; height: auto; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: 10px; }
+
+/* Page not found */
+.not-found { min-height: 60vh; }
