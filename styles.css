@@ -379,12 +379,10 @@ html.intro-active .intro {
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 
-/* Theme switch (bottom-left corner): moon = dark, sun = light */
+/* Theme switch (in the header): moon = dark, sun = light */
 .theme-switch {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 20;
+  position: relative;
+  flex: none;
   width: 64px;
   height: 32px;
   padding: 0;
@@ -490,6 +488,11 @@ footer p { margin: 0.25rem 0; }
   .nav-left { gap: 0.6rem; }
   .nav-games { font-size: 0.78rem; white-space: nowrap; }
   .nav-games svg { display: none; }
+  .nav { column-gap: 0.5rem; }
+  /* A single round button: only the knob with the current icon */
+  .theme-switch, .theme-switch[aria-checked="true"] .switch-thumb { transform: none; }
+  .theme-switch { width: 32px; }
+  .switch-icon { display: none; }
 }
 
 /* Finished projects and projects without a public link */
@@ -513,3 +516,7 @@ footer p { margin: 0.25rem 0; }
 @media (prefers-reduced-motion: reduce) {
   .badge-soon { animation: none; }
 }
+
+/* Games page: back link and theme switch on the right */
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav > .theme-switch { margin-left: auto; }

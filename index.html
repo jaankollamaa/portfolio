@@ -9,13 +9,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rhaelyxs | Portfolio">
   <meta property="og:description" content="A little about my work, my interests, and my journey into software development.">
-  <meta property="og:image" content="logo.png">
+  <meta property="og:image" content="https://rhaelyxs.dev/logo.png">
   <title>Rhaelyxs | Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="script.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="script.js?v=4"></script>
 </head>
 <body id="top">
   <!-- Intro animation: hidden by default, shown only when script.js adds "intro-active" to <html> -->
@@ -48,6 +48,14 @@
           <span>Other Games</span>
         </a>
       </div>
+      <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Switch between dark (moon) and light (sun) mode">
+    <svg class="switch-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="switch-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <span class="switch-thumb" aria-hidden="true">
+      <svg class="thumb-icon moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="thumb-icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </span>
+  </button>
     </div>
   </header>
 
@@ -246,14 +254,6 @@
     <p>&copy; 2026 Rhaelyxs</p>
     <p>Built with care and plain HTML &amp; CSS.</p>
   </footer>
-  <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Switch between dark (moon) and light (sun) mode">
-    <svg class="switch-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    <svg class="switch-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    <span class="switch-thumb" aria-hidden="true">
-      <svg class="thumb-icon moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="thumb-icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </span>
-  </button>
 
 </body>
 </html>

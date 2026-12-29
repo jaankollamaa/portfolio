@@ -273,7 +273,7 @@
       var phrases = [
         "solving problems",
         "learning to code",
-        "building HomeFix and SubTrack",
+        "building SQL detective games",
         "tinkering with technology"
       ];
       var phraseIndex = 0;
